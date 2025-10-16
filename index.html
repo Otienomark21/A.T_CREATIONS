@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.T | CREATIONS - Professional Photography Portfolio</title>
+    <!-- Favicon Placeholder (using a simple emoji for effect) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📸</text></svg>">
+    
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Lucide Icons for aesthetic icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Define custom fonts and colors for a professional look */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+        
+        :root {
+            --color-dark-bg: #000000; /* Black */
+            --color-light-bg: #FFFFFF; /* Pure White for main content */
+            --color-accent: #f97316; /* Rich Orange (Tailwind orange-600) */
+            --color-text-dark: #1F2937; /* Dark text on light backgrounds */
+            --font-main: 'Inter', sans-serif;
+            --font-heading: 'Playfair Display', serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--color-text-dark); /* Default text is dark */
+            background-color: var(--color-light-bg); /* Default background is white */
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            color: var(--color-text-dark);
+        }
+
+        /* --- GRADIENT TEXT CLASS --- */
+        .text-hero-gradient {
+            /* Define the gradient colors: Orange (top) to Yellow (bottom) */
+            background: linear-gradient(180deg, #fb923c 0%, #fcd34d 100%); 
+            /* Clip the background to the shape of the text */
+            -webkit-background-clip: text;
+            background-clip: text;
+            /* Make the text transparent so the gradient shines through */
+            -webkit-text-fill-color: transparent;
+            /* Fallback/for browsers that don't support text-fill-color */
+            color: #fb923c; 
+        }
+        /* Override color for the dark Hero section (removed previous fixed colors) */
+        #home h1, #home p {
+             /* Handled by the .text-hero-gradient class */
+             color: transparent;
+        }
+
+
+        /* Custom scrollbar for aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #BCC6D3;
+            border-radius: 4px;
+        }
+        
+        .hero-bg {
+            background-image: url('heroBg.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed; 
+            background-repeat: no-repeat;
+            height: 100vh;
+        }
+
+        /* Dark overlay for text readability in hero (Now fully black overlay) */
+        .hero-overlay {
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.8) 100%);
+        }
+
+        /* --- SCROLL REVEAL CLASSES (New) --- */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px); /* Start slightly below final position */
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform; /* Optimization for smooth rendering */
+        }
+
+        .scroll-revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* --- END SCROLL REVEAL CLASSES --- */
+    </style>
+</head>
+
+<body>
+
+    <!-- Lightbox/Modal Structure (Kept dark for focus) -->
+    <div id="lightbox-modal" class="fixed inset-0 bg-black/95 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+        <button id="close-lightbox" class="absolute top-4 right-4 p-4 text-white text-3xl hover:text-orange-500 transition-colors">
+            <i data-lucide="x"></i>
+        </button>
+        <img id="lightbox-image" src="" alt="Gallery Image Fullscreen" class="max-w-[90%] max-h-[90%] object-contain rounded-lg shadow-2xl">
+    </div>
+
+    <!-- Navigation Bar (Black Theme) -->
+    <header class="sticky top-0 left-0 right-0 z-40 bg-black shadow-2xl border-b border-orange-600/50">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo/Name (Orange Accent Hover) -->
+            <a href="#" class="text-2xl font-bold tracking-wider uppercase text-white hover:text-orange-400 transition-colors" style="font-family: var(--font-heading);">
+                A.T | CREATIONS
+            </a>
+
+            <!-- Desktop Links (Orange Accent Hover) -->
+            <div class="hidden md:flex space-x-8 text-sm uppercase font-medium">
+                <a href="#home" class="nav-link text-gray-300 hover:text-orange-400 transition-colors">Home</a>
+                <a href="#about" class="nav-link text-gray-300 hover:text-orange-400 transition-colors">About</a>
+                <a href="#portfolio" class="nav-link text-gray-300 hover:text-orange-400 transition-colors">Portfolio</a>
+                <a href="#services" class="nav-link text-gray-300 hover:text-orange-400 transition-colors">Services</a>
+                <a href="#contact" class="nav-link text-gray-300 hover:text-orange-400 transition-colors">Contact</a>
+            </div>
+
+            <!-- Mobile Hamburger (Orange Accent Hover) -->
+            <button id="menu-toggle" class="md:hidden p-2 text-white hover:text-orange-400 transition-colors">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu Overlay (Black for focus) -->
+    <div id="mobile-menu" class="fixed inset-0 bg-black/95 z-30 hidden flex-col items-center justify-center space-y-8 transition-opacity duration-300">
+        <a href="#home" class="mobile-nav-link text-3xl font-bold text-white hover:text-orange-400">Home</a>
+        <a href="#about" class="mobile-nav-link text-3xl font-bold text-white hover:text-orange-400">About</a>
+        <a href="#portfolio" class="mobile-nav-link text-3xl font-bold text-white hover:text-orange-400">Portfolio</a>
+        <a href="#services" class="mobile-nav-link text-3xl font-bold text-white hover:text-orange-400">Services</a>
+        <a href="#contact" class="mobile-nav-link text-3xl font-bold text-white hover:text-orange-400">Contact</a>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        
+        <!-- a) Hero Section (Black Theme with Gradient Text) -->
+        <section id="home" class="relative hero-bg flex items-center justify-center text-center overflow-hidden bg-black">
+            <!-- Background Layer -->
+            <div id="hero-bg-layer" class="absolute inset-0 hero-bg"></div>
+            
+            <!-- Dark Overlay -->
+            <div class="absolute inset-0 hero-overlay"></div>
+
+            <!-- Content (Text is Gradient Orange/Yellow) -->
+            <div class="relative z-10 p-8 pt-24 md:pt-8">
+                <!-- H1 uses the gradient class -->
+                <h1 id="hero-title" class="text-5xl md:text-8xl font-extrabold mb-4 tracking-tighter text-hero-gradient" style="font-family: var(--font-heading);">
+                    A.T | CREATIONS
+                </h1>
+                <!-- P uses the gradient class -->
+                <p id="hero-tagline" class="text-xl md:text-3xl mb-8 font-light max-w-2xl mx-auto text-hero-gradient">
+                    Capturing the Light, Framing the Moment.
+                </p>
+                <!-- CTA Button (Orange Accent) -->
+                <a id="hero-cta" href="#portfolio" class="inline-block px-8 py-3 bg-orange-600 text-white uppercase font-bold text-sm rounded-lg shadow-xl hover:bg-orange-700 transition-colors">
+                    View My Portfolio
+                </a>
+            </div>
+        </section>
+
+        <!-- b) About Section (Light Theme) - Image added back, two-column layout restored -->
+        <section id="about" class="py-20 md:py-32 bg-white scroll-reveal">
+            <div class="container mx-auto px-4">
+                <!-- Restored to a two-column layout on medium/large screens -->
+                <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+                    
+                    <!-- Left Column: Logo/Portrait -->
+                    <div class="order-last md:order-first col-span-1 flex justify-center md:justify-end">
+                        <div class="w-full max-w-xs md:max-w-none md:sticky md:top-24 p-0 md:p-4">
+                             <!-- Placeholder for Portrait/Logo -->
+                             <img src="LOGO1.jpg" 
+                                alt="Studio Logo/Portrait of Ashley T." 
+                                class="w-full h-auto object-cover rounded-xl shadow-2xl border-4 border-orange-600/50"
+                                onerror="this.onerror=null;this.src='https://placehold.co/500x700/27272A/FFFFFF?text=STUDIO+EMBLEM'">
+                        </div>
+                    </div>
+                    
+                    <!-- Right Column: Biography Text -->
+                    <div class="col-span-1">
+                        <!-- Heading (Orange Accent) -->
+                        <h2 class="text-4xl md:text-5xl mb-6 font-bold text-orange-600" style="font-family: var(--font-heading);">
+                            Our Philosophy: Beyond the Shutter
+                        </h2>
+                        <p class="text-lg mb-4 text-gray-700">
+                            At ASH TUTIAS CREATIONS, photography is the relentless pursuit of visual truth and beauty. We don't just record light; we sculpt it. We blend sophisticated lighting techniques with genuine connection to create images that don't just record events, but evoke deep emotion and transport you back to the feeling of that moment.
+                        </p>
+
+                        <h3 class="text-3xl font-bold mt-8 mb-4 text-gray-800" style="font-family: var(--font-heading);">The Visionary Behind the Lens</h3>
+                        <p class="text-lg mb-4 text-gray-700">
+                            Founded by Ashley Tutias, an award-winning photographer with over a decade in the industry, ASH TUTIAS CREATIONS was built on the belief that every story deserves to be told boldly. Ashley's background in film studies informs the dramatic composition and narrative structure present in every frame. This unique perspective ensures that your photographs are not just beautiful, but are chapters in your personal, timeless legacy.
+                        </p>
+                        
+                        <h3 class="text-3xl font-bold mt-8 mb-4 text-gray-800" style="font-family: var(--font-heading);">Our Signature Process</h3>
+                        <p class="text-lg text-gray-700">
+                            Specializing in high-impact Weddings, Portraits, and Commercial Campaigns, our process is collaborative and detail-oriented. It begins with an in-depth consultation to align our creative goals. We meticulously plan the mood, location, and lighting, ensuring the shoot itself is fluid and inspired. Finally, every image undergoes a comprehensive cinematic post-production process, transforming raw captures into finished works of art that are bold, artistic, and entirely authentic to your vision.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- d) Portfolio/Gallery Section (Light Theme) - Added scroll-reveal class -->
+        <section id="portfolio" class="py-20 md:py-32 bg-gray-50 border-t border-b border-gray-100 scroll-reveal">
+            <div class="container mx-auto px-4">
+                <h2 class="text-center text-5xl md:text-7xl mb-16 font-bold text-gray-800" style="font-family: var(--font-heading);">
+                    Recent Work
+                </h2>
+                
+                <!-- Gallery Grid - Changed to 3 columns on large screens for bigger tiles -->
+                <div id="gallery-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8 max-w-7xl mx-auto">
+                    
+                    <!-- Gallery Item 1: Large Feature Block (2x2 area) -->
+                    <div class="group gallery-item overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer 
+                                border-2 border-transparent hover:border-orange-600">
+                        <!-- Placeholder color updated to reflect the new orange accent -->
+                        <img data-full="MWENDE AND AUNT 2.jpg" 
+                            src="MWENDE AND AUNT 2.jpg" 
+                            alt="Mountain Landscape Photography" 
+                            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    
+                     <!-- Gallery Item 3: Standard -->
+                    <div class="group gallery-item overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer 
+                                border-2 border-transparent hover:border-orange-600">
+                         <img data-full="ROMEO.jpg" 
+                             src="ROMEO.jpg" 
+                             alt="Urban Portrait Photography" 
+                             class="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-500">
+                    </div>
+
+                    
+                    <!-- Gallery Item 3: Standard -->
+                    <div class="group gallery-item overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer 
+                                border-2 border-transparent hover:border-orange-600">
+                        <img data-full="Images/cat.jpg" 
+                            src="cat.jpg" 
+                            alt="Graduation Photography" 
+                            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    
+                     <!-- Gallery Item 3: Standard -->
+                    <div class="group gallery-item aspect-square overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer 
+                                border-2 border-transparent hover:border-orange-600">
+                        <img data-full="1000134205.jpg" 
+                            src="1000134205.jpg" 
+                            alt="Wedding Photography" 
+                            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    </div> <!-- Gallery Item 3: Standard -->
+                    <div class="group gallery-item aspect-square overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer 
+                                border-2 border-transparent hover:border-orange-600">
+                        <img data-full="chla.jpg" 
+                            src="chla.jpg" 
+                            alt="Wedding Photography" 
+                            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <!-- Gallery Item 4: Standard (Fills the spot under Item 2) -->
+                    <div class="group gallery-item aspect-square overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer 
+                                border-2 border-transparent hover:border-orange-600">
+                        <img data-full="product1.jpg" 
+                            src="product1.jpg" 
+                            alt="Commercial Product Photography" 
+                            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    </div>
+
+                    <!-- Gallery Item 5: Full Width Cinematic Banner (3x1 area) -->
+                    <div class="group gallery-item aspect-video overflow-hidden rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 cursor-pointer 
+                                col-span-2 lg:col-span-3 border-2 border-transparent hover:border-orange-600">
+                        <img data-full="Herd-zebras-Kenya-Maasai-Mara-National-Reserve.webp" 
+                            src="Herd-zebras-Kenya-Maasai-Mara-National-Reserve.webp" 
+                            alt="Abstract Nature Shot" 
+                            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    </div>
+
+                    <!-- Gallery Item 6: Standard -->
+                    <div class="group gallery-item aspect-square overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer 
+                                border-2 border-transparent hover:border-orange-600">
+                        <img data-full="IMG_20240808_102149_042.jpg" 
+                            src="IMG_20240808_102149_042.jpg" 
+                            alt="Fashion Editorial" 
+                            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    
+                    <!-- Gallery Item 7: Standard -->
+                    <div class="group gallery-item aspect-square overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer 
+                                border-2 border-transparent hover:border-orange-600">
+                        <img data-full="chla2.jpg" 
+                            src="chla2.jpg" 
+                            alt="Candid Event Photo" 
+                            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    
+                    <!-- Gallery Item 8: Standard -->
+                    <div class="group gallery-item aspect-square overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer 
+                                border-2 border-transparent hover:border-orange-600">
+                        <img data-full="potfolio3.jpg" 
+                            src="potfolio3.jpg" 
+                            alt="Food Stylized Photo" 
+                            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- e) Services Section (Light Theme - Fused Color Accents) - Added scroll-reveal class -->
+        <section id="services" class="py-20 md:py-32 bg-white scroll-reveal">
+            <div class="container mx-auto px-4">
+                <h2 class="text-center text-5xl md:text-7xl mb-16 font-bold text-gray-800" style="font-family: var(--font-heading);">
+                    Services
+                </h2>
+                
+                <!-- Services Grid (3 columns on medium screens and up, 5 cards total) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8 max-w-7xl mx-auto">
+                    
+                    <!-- Service Card 1: Weddings (Orange Accent) -->
+                    <div class="service-card p-8 bg-gray-100 rounded-xl shadow-md border-t-4 border-orange-600 transform transition duration-500 hover:shadow-xl hover:scale-[1.02] col-span-1">
+                        <div class="text-orange-600 mb-4"><i data-lucide="heart" class="w-10 h-10"></i></div>
+                        <h3 class="text-2xl font-bold mb-3 text-gray-800">Weddings & Elopements </h3>
+                        <p class="text-gray-600 mb-4">
+                            Full-day coverage, emotional storytelling, and personalized heirloom albums.
+                        </p>
+                        <a href="#contact" class="text-orange-600 font-semibold hover:text-orange-800 transition-colors">Book Now &rarr;</a>
+                    </div>
+
+                    <!-- Service Card 2: Portraits (Cyan Accent) -->
+                    <div class="service-card p-8 bg-gray-100 rounded-xl shadow-md border-t-4 border-cyan-600 transform transition duration-500 hover:shadow-xl hover:scale-[1.02] col-span-1">
+                        <div class="text-cyan-600 mb-4"><i data-lucide="user-square" class="w-10 h-10"></i></div>
+                        <h3 class="text-2xl font-bold mb-3 text-gray-800">Portrait Sessions</h3>
+                        <p class="text-gray-600 mb-4">
+                            Individual, family, or professional headshots with creative direction.
+                        </p>
+                        <a href="#contact" class="text-cyan-600 font-semibold hover:text-cyan-800 transition-colors">View Pricing &rarr;</a>
+                    </div>
+
+                    <!-- Service Card 3: Commercial (Indigo Accent) -->
+                    <div class="service-card p-8 bg-gray-100 rounded-xl shadow-md border-t-4 border-indigo-600 transform transition duration-500 hover:shadow-xl hover:scale-[1.02] col-span-1">
+                        <div class="text-indigo-600 mb-4"><i data-lucide="building-2" class="w-10 h-10"></i></div>
+                        <h3 class="text-2xl font-bold mb-3 text-gray-800">Commercial & Branding</h3>
+                        <p class="text-gray-600 mb-4">
+                            High-quality product and lifestyle photography for business marketing.
+                        </p>
+                        <a href="#contact" class="text-indigo-600 font-semibold hover:text-indigo-800 transition-colors">Request Quote &rarr;</a>
+                    </div>
+                    
+                    <!-- Service Card 4: Fine Art Prints (Teal Accent) - NEW -->
+                    <div class="service-card p-8 bg-gray-100 rounded-xl shadow-md border-t-4 border-teal-600 transform transition duration-500 hover:shadow-xl hover:scale-[1.02] col-span-1">
+                        <div class="text-teal-600 mb-4"><i data-lucide="image-plus" class="w-10 h-10"></i></div>
+                        <h3 class="text-2xl font-bold mb-3 text-gray-800">Fine Art Prints</h3>
+                        <p class="text-gray-600 mb-4">
+                            Limited edition, gallery-quality prints of our most iconic landscape and abstract work.
+                        </p>
+                        <a href="#contact" class="text-teal-600 font-semibold hover:text-teal-800 transition-colors">View Collection &rarr;</a>
+                    </div>
+
+                    <!-- Service Card 5: Videography (Violet Accent) - UPDATED -->
+                    <div class="service-card p-8 bg-gray-100 rounded-xl shadow-md border-t-4 border-violet-600 transform transition duration-500 hover:shadow-xl hover:scale-[1.02] col-span-1">
+                        <div class="text-violet-600 mb-4"><i data-lucide="video" class="w-10 h-10"></i></div>
+                        <h3 class="text-2xl font-bold mb-3 text-gray-800">Cinematic Videography</h3>
+                        <p class="text-gray-600 mb-4">
+                            Full-scale video production including cinematic reels, promotional content, and professional drone shoots.
+                        </p>
+                        <a href="#contact" class="text-violet-600 font-semibold hover:text-violet-800 transition-colors">Start a Project &rarr;</a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        
+        <!-- f) Testimonials Section (Light Theme - Orange Accent) - Added scroll-reveal class -->
+        <section id="testimonials" class="py-20 md:py-32 bg-gray-100 border-t border-b border-gray-200 scroll-reveal">
+            <div class="container mx-auto px-4">
+                <h2 class="text-center text-5xl md:text-7xl mb-16 font-bold text-gray-800" style="font-family: var(--font-heading);">
+                    Client Love
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <!-- Testimonial 1 (Orange Accent) -->
+                    <div class="p-6 bg-white rounded-xl shadow-lg border border-gray-200">
+                        <!-- Quote Icon (Orange Accent) -->
+                        <p class="text-4xl text-orange-600 mb-4">&ldquo;</p>
+                        <p class="text-gray-700 italic mb-4">"The photographs exceeded every expectation. A.T | CREATIONS captured the essence of our wedding day perfectly, with an artistic eye we couldn't have dreamed of."</p>
+                        <p class="font-semibold text-gray-800">- Sarah & Tom M.</p>
+                    </div>
+
+                    <!-- Testimonial 2 (Cyan Accent) -->
+                    <div class="p-6 bg-white rounded-xl shadow-lg border border-gray-200">
+                        <!-- Quote Icon (Cyan Accent) -->
+                        <p class="text-4xl text-cyan-600 mb-4">&ldquo;</p>
+                        <p class="text-gray-700 italic mb-4">"Our commercial shoot was efficient and highly creative. The final product images have dramatically improved our online sales."</p>
+                        <p class="font-semibold text-gray-800">- DesignCo Marketing</p>
+                    </div>
+
+                    <!-- Testimonial 3 (Indigo Accent) -->
+                    <div class="p-6 bg-white rounded-xl shadow-lg border border-gray-200">
+                        <!-- Quote Icon (Indigo Accent) -->
+                        <p class="text-4xl text-indigo-600 mb-4">&ldquo;</p>
+                        <p class="text-gray-700 italic mb-4">"Truly stunning portraiture. I felt completely comfortable, and the result was the most professional headshot I've ever had."</p>
+                        <p class="font-semibold text-gray-800">- Jennifer L.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- g) Contact Section (Light Theme - Orange Accent) - Added scroll-reveal class -->
+        <section id="contact" class="py-20 md:py-32 bg-white scroll-reveal">
+            <div class="container mx-auto px-4">
+                <h2 class="text-center text-5xl md:text-7xl mb-16 font-bold text-gray-800" style="font-family: var(--font-heading);">
+                    Let's Connect
+                </h2>
+
+                <div class="max-w-3xl mx-auto bg-gray-100 p-8 md:p-12 rounded-xl shadow-2xl border border-gray-200">
+                    <form id="contact-form" class="space-y-6">
+                        
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 bg-white text-gray-800 rounded-lg border border-gray-300 focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors" placeholder="Your Full Name">
+                        </div>
+
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 bg-white text-gray-800 rounded-lg border border-gray-300 focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors" placeholder="you@example.com">
+                        </div>
+                        
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                            <input type="text" id="subject" name="subject" required class="w-full px-4 py-3 bg-white text-gray-800 rounded-lg border border-gray-300 focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors" placeholder="Wedding Inquiry, Headshot Request, etc.">
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 bg-white text-gray-800 rounded-lg border border-gray-300 focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors" placeholder="Tell me about your project and vision."></textarea>
+                        </div>
+
+                        <div class="pt-4">
+                            <!-- Button (Orange Accent) -->
+                            <button type="submit" class="w-full px-6 py-3 bg-orange-600 text-white font-bold uppercase rounded-lg shadow-xl hover:bg-orange-700 transition-colors transform hover:scale-[1.01]">
+                                Send Message
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <!-- Form Submission Message Box (Orange Accent in JS) -->
+                    <div id="form-message" class="mt-6 p-4 rounded-lg text-center hidden" role="alert"></div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- h) Footer (Black Theme - Orange Accent Hover) -->
+    <footer class="bg-black py-12 border-t border-gray-800">
+        <div class="container mx-auto px-4 text-center">
+            
+            <!-- Contact Information -->
+            <div class="mb-6 space-y-2 text-gray-400 text-sm">
+                <p class="flex items-center justify-center">
+                    <i data-lucide="mail" class="w-4 h-4 mr-2 text-orange-500"></i>
+                    <a href="mailto:markwilma21@gmail.com" class="hover:text-orange-500 transition duration-150">markwilma21@gmail.com</a>
+                </p>
+                <p class="flex items-center justify-center">
+                    <i data-lucide="phone" class="w-4 h-4 mr-2 text-orange-500"></i>
+                    <a href="tel:+254 712 362 416" class="hover:text-orange-500 transition duration-150">+254 712 362 416</a>
+                </p>
+                <p class="flex items-center justify-center">
+                    <i data-lucide="phone" class="w-4 h-4 mr-2 text-orange-500"></i>
+                    <a href="tel:+254 740 358 213" class="hover:text-orange-500 transition duration-150">+254 740 358 213</a>
+                </p>
+            </div>
+
+            <!-- Social Icons -->
+            <div class="space-x-4 mb-4">
+                <a href="https://www.instagram.com/ashcreations_254/" class="text-gray-400 hover:text-orange-500 transition duration-150"><i data-lucide="instagram" class="w-5 h-5 inline"></i></a>
+                <a href="https://www.instagram.com/ashcreations_254/" class="text-gray-400 hover:text-orange-500 transition duration-150"><i data-lucide="facebook" class="w-5 h-5 inline"></i></a>
+                <a href="https://www.instagram.com/ashcreations_254/" class="text-gray-400 hover:text-orange-500 transition duration-150"><i data-lucide="linkedin" class="w-5 h-5 inline"></i></a>
+                <a href="https://www.instagram.com/ashcreations_254/" class="text-gray-400 hover:text-orange-500 transition duration-150"><i data-lucide="twitter" class="w-5 h-5 inline"></i></a>
+            </div>
+            
+            <!-- Copyright & Credits -->
+            <p class="text-gray-400 text-sm">
+                &copy; <span id="year"></span> A.T | CREATIONS. All rights reserved.
+            </p>
+            <p class="text-gray-600 text-xs mt-1">
+                Designed and built by Webtech Solutions.
+            </p>
+        </div>
+    </footer>
+
+
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 1. Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        menuToggle.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            // Change icon based on state (Hamburger <-> X)
+            const icon = menuToggle.querySelector('i');
+            icon.outerHTML = isHidden 
+                ? '<i data-lucide="menu" class="w-6 h-6"></i>' 
+                : '<i data-lucide="x" class="w-6 h-6"></i>';
+            lucide.createIcons();
+        });
+
+        // Close menu when a link is clicked
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                // Reset the menu icon
+                const iconContainer = menuToggle.querySelector('i');
+                if (iconContainer) {
+                    iconContainer.outerHTML = '<i data-lucide="menu" class="w-6 h-6"></i>';
+                }
+                lucide.createIcons();
+            });
+        });
+
+        // 2. Lightbox/Modal Logic
+        const lightboxModal = document.getElementById('lightbox-modal');
+        const lightboxImage = document.getElementById('lightbox-image');
+        const closeLightbox = document.getElementById('close-lightbox');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        const openLightbox = (imageUrl) => {
+            lightboxImage.src = imageUrl;
+            lightboxModal.classList.remove('pointer-events-none', 'opacity-0');
+            lightboxModal.classList.add('opacity-100');
+            document.body.style.overflow = 'hidden';
+        };
+
+        const closeLightboxHandler = () => {
+            lightboxModal.classList.remove('opacity-100');
+            lightboxModal.classList.add('pointer-events-none', 'opacity-0');
+            document.body.style.overflow = '';
+        };
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Get the data-full attribute from the image inside the clicked item
+                const fullImageUrl = item.querySelector('img').getAttribute('data-full'); 
+                if (fullImageUrl) {
+                    openLightbox(fullImageUrl);
+                }
+            });
+        });
+
+        closeLightbox.addEventListener('click', closeLightboxHandler);
+        lightboxModal.addEventListener('click', (e) => {
+            // Close if clicking outside the image or on the close button
+            if (e.target === lightboxModal || e.target.closest('#close-lightbox')) {
+                closeLightboxHandler();
+            }
+        });
+        
+        // 3. Form Validation/Submission Mock
+        const contactForm = document.getElementById('contact-form');
+        const formMessage = document.getElementById('form-message');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nameInput = document.getElementById('name');
+            const name = nameInput.value;
+
+            // Clear previous message classes and ensure orange success theme
+            formMessage.classList.remove('hidden', 'bg-red-900/50', 'bg-green-900/50', 'text-green-300', 'text-red-300', 'bg-orange-100', 'text-orange-800', 'bg-red-100', 'text-red-800');
+            
+            if (contactForm.checkValidity()) {
+                // Mock success
+                formMessage.textContent = `Thank you, ${name}! Your message has been sent. I'll get back to you soon.`;
+                formMessage.classList.add('bg-orange-100', 'text-orange-800');
+                contactForm.reset();
+            } else {
+                // Mock error
+                formMessage.textContent = 'Please fill out all required fields correctly.';
+                formMessage.classList.add('bg-red-100', 'text-red-800');
+            }
+            formMessage.classList.remove('hidden'); // Show the message
+        });
+
+        // 4. Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 5. Scroll Reveal Effect (Intersection Observer)
+        // Find all elements with the initial reveal class
+        const revealElements = document.querySelectorAll('.scroll-reveal');
+
+        const observerOptions = {
+            root: null, // relative to the viewport
+            rootMargin: '0px',
+            threshold: 0.2 // when 20% of the element is visible
+        };
+
+        const observerCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // When element is visible, apply the revealed class
+                    entry.target.classList.add('scroll-revealed');
+                    // Stop observing once revealed
+                    observer.unobserve(entry.target); 
+                }
+            });
+        };
+
+        const scrollObserver = new IntersectionObserver(observerCallback, observerOptions);
+
+        // Start observing each element
+        revealElements.forEach(el => {
+            scrollObserver.observe(el);
+        });
+    </script>
+
+</body>
+</html>
